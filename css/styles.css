@@ -759,6 +759,12 @@ a.numeros-card:hover {
   color: var(--color-text-soft);
 }
 
+.home-photos {
+  padding-top: 1.5rem;
+  padding-bottom: 2.5rem;
+  background: #f7f4f1;
+}
+
 .gallery-photo {
   display: block;
   aspect-ratio: 1;
