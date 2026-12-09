@@ -108,7 +108,7 @@
   }
 
   function countPhotos() {
-    var n = document.querySelectorAll("#galeria .photo-slot.is-filled").length;
+    var n = document.querySelectorAll("#galeria .gallery-photo, #galeria .photo-slot.is-filled").length;
     document.querySelectorAll("[data-fotos-count]").forEach(function (el) {
       el.textContent = String(n);
     });

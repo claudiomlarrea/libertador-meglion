@@ -9,7 +9,7 @@
     />
     <title>Libertador y Meglion</title>
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="css/styles.css?v=2" />
+    <link rel="stylesheet" href="css/styles.css?v=3" />
   </head>
   <body>
     <a class="skip-link" href="#contenido">Ir al contenido</a>
@@ -92,14 +92,14 @@
       <div class="page-panel is-active" data-page="inicio">
         <section class="hero" aria-labelledby="titulo-principal">
           <div class="hero-inner">
-            <label class="photo-slot hero-logo-ring">
-              <input type="file" accept="image/*" aria-label="Cargar foto principal del grupo" />
+            <label class="photo-slot hero-logo-ring is-filled">
+              <input type="file" accept="image/*" aria-label="Cambiar la foto principal del grupo" />
               <span class="photo-slot-placeholder">
                 <span class="photo-slot-mark" aria-hidden="true">LM</span>
                 <span>Foto principal</span>
                 <small>Clic o arrastrar</small>
               </span>
-              <img alt="" />
+              <img src="assets/fotos/grupo.jpg" alt="El grupo de Libertador y Meglion" />
             </label>
             <h1 id="titulo-principal">Libertador y Meglion</h1>
             <p class="hero-lead">
@@ -430,9 +430,8 @@
             <h2 id="sec-galeria">Galería de fotos</h2>
           </header>
           <p class="text-intro">
-            Zonas vacías para las fotos del grupo. Hacé clic o arrastrá una
-            imagen: se muestra al instante en esta visita. Cuando quieras
-            dejarlas publicadas, se guardan los archivos en la página.
+            Fotos del grupo en la mesa, después de pedalear. Más abajo quedan
+            lugares vacíos para las próximas salidas.
           </p>
           <div class="gallery-events">
             <details class="gallery-event" open>
@@ -478,36 +477,28 @@
                 </div>
               </div>
             </details>
-            <details class="gallery-event">
+            <details class="gallery-event" open>
               <summary>
                 <span>
                   <span class="gallery-toggle-title">Después de pedalear</span>
-                  <span class="gallery-toggle-meta">Cuatro lugares · café y mesa</span>
+                  <span class="gallery-toggle-meta">Cuatro fotos del grupo</span>
                 </span>
               </summary>
               <div class="gallery-panel">
                 <p>El cierre de la salida: mesa, café y el grupo junto.</p>
                 <div class="gallery-grid">
-                  <label class="photo-slot photo-slot--square">
-                    <input type="file" accept="image/*" aria-label="Foto del café 1" />
-                    <span class="photo-slot-placeholder"><span>Foto 1</span><small>Cargar</small></span>
-                    <img alt="" />
-                  </label>
-                  <label class="photo-slot photo-slot--square">
-                    <input type="file" accept="image/*" aria-label="Foto del café 2" />
-                    <span class="photo-slot-placeholder"><span>Foto 2</span><small>Cargar</small></span>
-                    <img alt="" />
-                  </label>
-                  <label class="photo-slot photo-slot--square">
-                    <input type="file" accept="image/*" aria-label="Foto del café 3" />
-                    <span class="photo-slot-placeholder"><span>Foto 3</span><small>Cargar</small></span>
-                    <img alt="" />
-                  </label>
-                  <label class="photo-slot photo-slot--square">
-                    <input type="file" accept="image/*" aria-label="Foto del café 4" />
-                    <span class="photo-slot-placeholder"><span>Foto 4</span><small>Cargar</small></span>
-                    <img alt="" />
-                  </label>
+                  <a class="gallery-photo" href="assets/fotos/grupo.jpg">
+                    <img src="assets/fotos/grupo.jpg" alt="El grupo junto en el café" />
+                  </a>
+                  <a class="gallery-photo" href="assets/fotos/mesa-1.jpg">
+                    <img src="assets/fotos/mesa-1.jpg" alt="Ciclistas en la mesa naranja" />
+                  </a>
+                  <a class="gallery-photo" href="assets/fotos/mesa-2.jpg">
+                    <img src="assets/fotos/mesa-2.jpg" alt="Ciclistas con café en la mesa" />
+                  </a>
+                  <a class="gallery-photo" href="assets/fotos/terraza.jpg">
+                    <img src="assets/fotos/terraza.jpg" alt="El grupo en la terraza" />
+                  </a>
                 </div>
               </div>
             </details>
