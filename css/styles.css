@@ -1165,6 +1165,171 @@ a.numeros-card:hover {
   }
 }
 
+.stats-subtitle {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  margin: 2rem 0 0.75rem;
+  color: var(--color-institutional);
+}
+
+.numeros-grid--stats {
+  margin-bottom: 0.25rem;
+}
+
+@media (min-width: 720px) {
+  .numeros-grid--stats {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.rides-scroll-hint {
+  display: none;
+  margin: -0.5rem 0 0.65rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--color-text-soft);
+}
+
+.rides-wrap {
+  overflow-x: auto;
+  border: 1px solid rgba(var(--rgb-inst), 0.12);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  box-shadow: var(--shadow);
+}
+
+.rides-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 42rem;
+  font-size: 0.92rem;
+}
+
+.rides-table--weeks {
+  min-width: 0;
+}
+
+.rides-table caption.visually-hidden,
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.rides-table th {
+  text-align: left;
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-banner-green);
+  padding: 0.75rem 0.7rem;
+  background: var(--tint-green);
+  white-space: nowrap;
+}
+
+.rides-table td {
+  padding: 0.62rem 0.7rem;
+  border-top: 1px solid rgba(var(--rgb-inst), 0.08);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.rides-table tbody tr:nth-child(even) td {
+  background: rgba(var(--rgb-green), 0.03);
+}
+
+.rides-table tr.tipo-fuerza td {
+  background: var(--tint-gold);
+}
+
+.tipo-pill {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.12rem 0.5rem;
+  border-radius: 999px;
+  background: var(--tint-gold);
+  color: var(--color-accent-dark);
+  border: 1px solid rgba(var(--rgb-accent), 0.45);
+}
+
+.tipo-pill--bici {
+  background: var(--tint-green);
+  color: var(--color-banner-green);
+  border-color: rgba(var(--rgb-green), 0.28);
+}
+
+.week-chart {
+  display: grid;
+  gap: 0.7rem;
+  margin-top: 1.15rem;
+}
+
+.week-bar {
+  display: grid;
+  grid-template-columns: 8.5rem minmax(0, 1fr) auto;
+  gap: 0.65rem;
+  align-items: center;
+  font-size: 0.9rem;
+}
+
+.week-bar-label {
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.week-bar-track {
+  height: 0.85rem;
+  background: var(--color-muted);
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1px solid rgba(var(--rgb-inst), 0.08);
+}
+
+.week-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--color-banner-green) 0%, #0b7a52 100%);
+  border-radius: 999px;
+}
+
+.week-bar-km {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-institutional);
+  white-space: nowrap;
+}
+
+.source-note {
+  margin: 1rem 0 0;
+  font-size: 0.88rem;
+  color: var(--color-text-soft);
+}
+
+@media (max-width: 720px) {
+  .rides-scroll-hint {
+    display: block;
+  }
+
+  .week-bar {
+    grid-template-columns: 1fr auto;
+    gap: 0.25rem 0.75rem;
+  }
+
+  .week-bar-track {
+    grid-column: 1 / -1;
+  }
+
+  .numeros-value {
+    font-size: 1.45rem;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   * {
     transition: none !important;

@@ -9,7 +9,7 @@
     />
     <title>Libertador y Meglion</title>
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="css/styles.css?v=4" />
+    <link rel="stylesheet" href="css/styles.css?v=5" />
   </head>
   <body>
     <a class="skip-link" href="#contenido">Ir al contenido</a>
@@ -64,6 +64,7 @@
                 </button>
                 <ul class="nav-submenu" id="nav-sub-salidas">
                   <li><a href="#salidas">Próxima salida</a></li>
+                  <li><a href="#salidas-recientes">Salidas recientes</a></li>
                   <li><a href="#recorridos">Recorridos</a></li>
                 </ul>
               </li>
@@ -291,8 +292,9 @@
           </header>
           <p class="text-intro">
             Las visitas se actualizan al entrar a la página. Las fotos cuentan
-            las que cargues en la galería durante esta visita. El resto queda
-            en blanco hasta que lo completes.
+            las que cargues en la galería durante esta visita. Debajo, el
+            resumen de Garmin Connect del período
+            <span id="stat-periodo">9 nov – 9 dic 2026</span>.
           </p>
           <div class="numeros-grid">
             <a class="numeros-card" href="#visitas">
@@ -307,14 +309,137 @@
               <span class="numeros-value">—</span>
               <span class="numeros-label">Integrantes a completar</span>
             </div>
-            <div class="numeros-card">
-              <span class="numeros-value">—</span>
-              <span class="numeros-label">Salidas a completar</span>
-            </div>
+            <a class="numeros-card" href="#salidas-recientes">
+              <span class="numeros-value" data-salidas-count>15</span>
+              <span class="numeros-label">Salidas en bici del período</span>
+            </a>
           </div>
           <p class="numeros-editorial">
             El número de visitas es el mismo que en Inicio y en la sección Visitas.
           </p>
+
+          <h3 class="stats-subtitle">Período 9 nov – 9 dic 2026</h3>
+          <p class="text-intro">
+            Totales de las actividades de Claudio Larrea. Las salidas, los
+            kilómetros, el tiempo y el desnivel cuentan solo el ciclismo. Las
+            calorías suman las kcal quemadas según Garmin, en la bici y en
+            fuerza. Datos de Garmin Connect.
+          </p>
+          <div class="numeros-grid numeros-grid--stats">
+            <div class="numeros-card">
+              <span class="numeros-value" id="stat-salidas">15</span>
+              <span class="numeros-label">Salidas en bici</span>
+            </div>
+            <div class="numeros-card">
+              <span class="numeros-value" id="stat-km">944,01</span>
+              <span class="numeros-label">Kilómetros</span>
+            </div>
+            <div class="numeros-card">
+              <span class="numeros-value" id="stat-tiempo">39:13:58</span>
+              <span class="numeros-label">Tiempo en bici</span>
+            </div>
+            <div class="numeros-card">
+              <span class="numeros-value" id="stat-desnivel">4.494</span>
+              <span class="numeros-label">Desnivel (m)</span>
+            </div>
+            <div class="numeros-card">
+              <span class="numeros-value" id="stat-kcal">29.420</span>
+              <span class="numeros-label">kcal en total</span>
+            </div>
+            <div class="numeros-card">
+              <span class="numeros-value" id="stat-kcal-bici">28.866</span>
+              <span class="numeros-label">kcal en bici</span>
+            </div>
+            <div class="numeros-card">
+              <span class="numeros-value"><span id="stat-kcal-fuerza">554</span></span>
+              <span class="numeros-label">kcal de fuerza (<span id="stat-fuerza-n">3</span> sesiones)</span>
+            </div>
+          </div>
+
+          <h3 class="stats-subtitle">Por semana</h3>
+          <p class="text-intro">
+            Semanas de lunes a domingo, recortadas en los bordes del período.
+            Kilómetros y cantidad de salidas: solo ciclismo. Las kcal incluyen
+            la fuerza.
+          </p>
+          <div class="rides-wrap">
+            <table class="rides-table rides-table--weeks">
+              <caption class="visually-hidden">Totales semanales del 9 nov al 9 dic 2026</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Semana</th>
+                  <th scope="col">Salidas</th>
+                  <th scope="col">Km</th>
+                  <th scope="col">kcal</th>
+                </tr>
+              </thead>
+              <tbody id="semanas-tbody">
+                <tr>
+                  <td>9–15 nov</td>
+                  <td>3</td>
+                  <td>199,13</td>
+                  <td>6.085</td>
+                </tr>
+                <tr>
+                  <td>16–22 nov</td>
+                  <td>2</td>
+                  <td>120,95</td>
+                  <td>3.825</td>
+                </tr>
+                <tr>
+                  <td>23–29 nov</td>
+                  <td>4</td>
+                  <td>258,42</td>
+                  <td>7.998</td>
+                </tr>
+                <tr>
+                  <td>30 nov–6 dic</td>
+                  <td>4</td>
+                  <td>239,66</td>
+                  <td>7.497</td>
+                </tr>
+                <tr>
+                  <td>7–9 dic</td>
+                  <td>2</td>
+                  <td>125,85</td>
+                  <td>4.015</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div
+            class="week-chart"
+            id="semanas-chart"
+            role="img"
+            aria-label="Kilómetros por semana, del 9 nov al 9 dic 2026"
+          >
+            <div class="week-bar">
+              <span class="week-bar-label">9–15 nov</span>
+              <div class="week-bar-track"><div class="week-bar-fill" style="width:77.06%"></div></div>
+              <span class="week-bar-km">199,13 km</span>
+            </div>
+            <div class="week-bar">
+              <span class="week-bar-label">16–22 nov</span>
+              <div class="week-bar-track"><div class="week-bar-fill" style="width:46.80%"></div></div>
+              <span class="week-bar-km">120,95 km</span>
+            </div>
+            <div class="week-bar">
+              <span class="week-bar-label">23–29 nov</span>
+              <div class="week-bar-track"><div class="week-bar-fill" style="width:100%"></div></div>
+              <span class="week-bar-km">258,42 km</span>
+            </div>
+            <div class="week-bar">
+              <span class="week-bar-label">30 nov–6 dic</span>
+              <div class="week-bar-track"><div class="week-bar-fill" style="width:92.74%"></div></div>
+              <span class="week-bar-km">239,66 km</span>
+            </div>
+            <div class="week-bar">
+              <span class="week-bar-label">7–9 dic</span>
+              <div class="week-bar-track"><div class="week-bar-fill" style="width:48.70%"></div></div>
+              <span class="week-bar-km">125,85 km</span>
+            </div>
+          </div>
+          <p class="source-note">Datos de Garmin Connect. Calorías en kcal quemadas según Garmin.</p>
         </div>
       </section>
 
@@ -380,6 +505,105 @@
               <span class="fact-value">Café y fotos del grupo</span>
             </li>
           </ul>
+        </div>
+      </section>
+
+      <section
+        class="page-panel section"
+        id="salidas-recientes"
+        data-page="salidas-recientes"
+        aria-labelledby="sec-salidas-recientes"
+      >
+        <div class="section-inner">
+          <header class="section-head section-head--bar section-head--green">
+            <p class="section-kicker">Garmin</p>
+            <h2 id="sec-salidas-recientes">Salidas recientes</h2>
+          </header>
+          <p class="text-intro">
+            Actividades de Claudio Larrea del 9 nov – 9 dic 2026.
+            <span id="salidas-count-label">15 en bici · 3 de fuerza</span>.
+            En fuerza no hay kilómetros, tiempo, desnivel ni velocidad.
+            Datos de Garmin Connect.
+          </p>
+          <p class="rides-scroll-hint">Deslizá la tabla para ver todas las columnas.</p>
+          <div class="rides-wrap">
+            <table class="rides-table">
+              <caption class="visually-hidden">
+                Salidas del 9 nov al 9 dic 2026: fecha, tipo, kilómetros, tiempo, desnivel, velocidad media y calorías
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col">Fecha</th>
+                  <th scope="col">Actividad</th>
+                  <th scope="col">Km</th>
+                  <th scope="col">Tiempo</th>
+                  <th scope="col">Desnivel (m)</th>
+                  <th scope="col">Vel. media (km/h)</th>
+                  <th scope="col">kcal</th>
+                </tr>
+              </thead>
+              <tbody id="salidas-tbody">
+                <tr class="tipo-ciclismo">
+                  <td>9 dic 2026</td><td><span class="tipo-pill tipo-pill--bici">Ciclismo</span></td><td>65,34</td><td>2:37:58</td><td>285</td><td>24,8</td><td>1.998</td>
+                </tr>
+                <tr class="tipo-fuerza">
+                  <td>8 dic 2026</td><td><span class="tipo-pill">Fuerza</span></td><td>—</td><td>—</td><td>—</td><td>—</td><td>154</td>
+                </tr>
+                <tr class="tipo-ciclismo">
+                  <td>7 dic 2026</td><td><span class="tipo-pill tipo-pill--bici">Ciclismo</span></td><td>60,51</td><td>2:28:02</td><td>274</td><td>24,5</td><td>1.863</td>
+                </tr>
+                <tr class="tipo-ciclismo">
+                  <td>5 dic 2026</td><td><span class="tipo-pill tipo-pill--bici">Ciclismo</span></td><td>61,08</td><td>2:25:10</td><td>266</td><td>25,2</td><td>1.929</td>
+                </tr>
+                <tr class="tipo-ciclismo">
+                  <td>4 dic 2026</td><td><span class="tipo-pill tipo-pill--bici">Ciclismo</span></td><td>64,12</td><td>2:42:52</td><td>387</td><td>23,6</td><td>2.017</td>
+                </tr>
+                <tr class="tipo-ciclismo">
+                  <td>2 dic 2026</td><td><span class="tipo-pill tipo-pill--bici">Ciclismo</span></td><td>51,16</td><td>2:09:53</td><td>222</td><td>23,6</td><td>1.557</td>
+                </tr>
+                <tr class="tipo-ciclismo">
+                  <td>30 nov 2026</td><td><span class="tipo-pill tipo-pill--bici">Ciclismo</span></td><td>63,30</td><td>2:33:56</td><td>288</td><td>24,7</td><td>1.994</td>
+                </tr>
+                <tr class="tipo-ciclismo">
+                  <td>28 nov 2026</td><td><span class="tipo-pill tipo-pill--bici">Ciclismo</span></td><td>76,65</td><td>2:46:30</td><td>323</td><td>27,6</td><td>2.453</td>
+                </tr>
+                <tr class="tipo-ciclismo">
+                  <td>27 nov 2026</td><td><span class="tipo-pill tipo-pill--bici">Ciclismo</span></td><td>60,48</td><td>2:31:39</td><td>277</td><td>23,9</td><td>1.842</td>
+                </tr>
+                <tr class="tipo-ciclismo">
+                  <td>25 nov 2026</td><td><span class="tipo-pill tipo-pill--bici">Ciclismo</span></td><td>63,47</td><td>2:39:09</td><td>337</td><td>23,9</td><td>1.967</td>
+                </tr>
+                <tr class="tipo-ciclismo">
+                  <td>23 nov 2026</td><td><span class="tipo-pill tipo-pill--bici">Ciclismo</span></td><td>57,82</td><td>2:28:56</td><td>273</td><td>23,3</td><td>1.736</td>
+                </tr>
+                <tr class="tipo-ciclismo">
+                  <td>18 nov 2026</td><td><span class="tipo-pill tipo-pill--bici">Ciclismo</span></td><td>62,15</td><td>2:26:13</td><td>301</td><td>25,5</td><td>2.000</td>
+                </tr>
+                <tr class="tipo-ciclismo">
+                  <td>16 nov 2026</td><td><span class="tipo-pill tipo-pill--bici">Ciclismo</span></td><td>58,80</td><td>2:21:02</td><td>272</td><td>25,0</td><td>1.825</td>
+                </tr>
+                <tr class="tipo-ciclismo">
+                  <td>14 nov 2026</td><td><span class="tipo-pill tipo-pill--bici">Ciclismo</span></td><td>78,47</td><td>3:05:29</td><td>444</td><td>25,4</td><td>2.492</td>
+                </tr>
+                <tr class="tipo-fuerza">
+                  <td>12 nov 2026</td><td><span class="tipo-pill">Fuerza</span></td><td>—</td><td>—</td><td>—</td><td>—</td><td>216</td>
+                </tr>
+                <tr class="tipo-ciclismo">
+                  <td>11 nov 2026</td><td><span class="tipo-pill tipo-pill--bici">Ciclismo</span></td><td>58,96</td><td>2:18:44</td><td>277</td><td>25,5</td><td>1.913</td>
+                </tr>
+                <tr class="tipo-fuerza">
+                  <td>10 nov 2026</td><td><span class="tipo-pill">Fuerza</span></td><td>—</td><td>—</td><td>—</td><td>—</td><td>184</td>
+                </tr>
+                <tr class="tipo-ciclismo">
+                  <td>9 nov 2026</td><td><span class="tipo-pill tipo-pill--bici">Ciclismo</span></td><td>61,70</td><td>3:38:25</td><td>268</td><td>16,9</td><td>1.280</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="source-note">
+            Datos de Garmin Connect. Las kcal son las quemadas en la actividad.
+            La fuerza no entra en el conteo de salidas ni en los kilómetros.
+          </p>
         </div>
       </section>
 
@@ -572,6 +796,7 @@
           <div class="footer-col">
             <p class="footer-col-title">Salidas</p>
             <a href="#salidas">Próxima salida</a>
+            <a href="#salidas-recientes">Salidas recientes</a>
             <a href="#recorridos">Recorridos</a>
           </div>
           <div class="footer-col">
@@ -588,6 +813,8 @@
       </div>
     </footer>
 
+    <script src="js/salidas-data.js?v=1"></script>
+    <script src="js/salidas.js?v=1"></script>
     <script src="js/main.js"></script>
     <script src="js/visitas.js"></script>
   </body>

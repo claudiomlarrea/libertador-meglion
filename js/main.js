@@ -9,6 +9,7 @@
     estadisticas: "Estadísticas · Libertador y Meglion",
     visitas: "Visitas · Libertador y Meglion",
     salidas: "Salidas · Libertador y Meglion",
+    "salidas-recientes": "Salidas recientes · Libertador y Meglion",
     recorridos: "Recorridos · Libertador y Meglion",
     galeria: "Galería de fotos · Libertador y Meglion",
     cronicas: "Crónicas · Libertador y Meglion",
