@@ -193,6 +193,8 @@
       .join("");
   }
 
+  drawKcalPie(kcalC, kcalF);
+
   var chart = document.getElementById("semanas-chart");
   if (chart) {
     chart.innerHTML = weeks
@@ -213,5 +215,177 @@
         );
       })
       .join("");
+  }
+
+  function drawKcalPie(bici, fuerzaK) {
+    var host = document.getElementById("kcal-pie");
+    var svgHost = document.getElementById("kcal-pie-svg");
+    var legend = document.getElementById("kcal-pie-legend");
+    var intro = document.getElementById("kcal-pie-intro");
+    if (!host || !svgHost) return;
+
+    var total = bici + fuerzaK;
+    var pctBici = total ? (bici / total) * 100 : 0;
+    var pctFuerza = total ? (fuerzaK / total) * 100 : 0;
+    var labelBici = fmtPct(pctBici);
+    var labelFuerza = fmtPct(pctFuerza);
+
+    if (intro) {
+      intro.textContent =
+        "De las " +
+        fmtNum(total, 0) +
+        " kcal del período, la bici aporta " +
+        labelBici +
+        " y la fuerza " +
+        labelFuerza +
+        ".";
+    }
+
+    host.setAttribute(
+      "aria-label",
+      "Gráfico de torta. Bici " +
+        fmtNum(bici, 0) +
+        " kcal, " +
+        labelBici +
+        ". Fuerza " +
+        fmtNum(fuerzaK, 0) +
+        " kcal, " +
+        labelFuerza +
+        "."
+    );
+
+    var cx = 150;
+    var cy = 156;
+    var r = 96;
+    var start = -Math.PI / 2;
+    var spanF = total ? (fuerzaK / total) * Math.PI * 2 : 0;
+    var spanB = Math.PI * 2 - spanF;
+
+    function pt(radius, angle) {
+      return [cx + radius * Math.cos(angle), cy + radius * Math.sin(angle)];
+    }
+
+    function wedge(a0, a1) {
+      var p0 = pt(r, a0);
+      var p1 = pt(r, a1);
+      var large = a1 - a0 > Math.PI ? 1 : 0;
+      return (
+        "M " +
+        cx +
+        " " +
+        cy +
+        " L " +
+        round(p0[0]) +
+        " " +
+        round(p0[1]) +
+        " A " +
+        r +
+        " " +
+        r +
+        " 0 " +
+        large +
+        " 1 " +
+        round(p1[0]) +
+        " " +
+        round(p1[1]) +
+        " Z"
+      );
+    }
+
+    function round(n) {
+      return Math.round(n * 100) / 100;
+    }
+
+    var midF = start + spanF / 2;
+    var rim = pt(r, midF);
+    var elbow = pt(r + 26, midF);
+    var textX = elbow[0] + 10;
+    var biciMid = start + spanF + spanB / 2;
+    var inside = pt(r * 0.2, biciMid);
+
+    var svg =
+      '<svg viewBox="0 0 320 292" role="img" aria-hidden="true">' +
+      "<title>Gráfico de torta de calorías: bici " +
+      labelBici +
+      ", fuerza " +
+      labelFuerza +
+      "</title>" +
+      '<circle cx="' +
+      cx +
+      '" cy="' +
+      cy +
+      '" r="' +
+      r +
+      '" fill="#064a31"/>' +
+      (spanF > 0
+        ? '<path d="' +
+          wedge(start, start + spanF) +
+          '" fill="#e38a00" stroke="#fff" stroke-width="1.5"/>'
+        : "") +
+      '<text class="pie-in" x="' +
+      round(inside[0]) +
+      '" y="' +
+      round(inside[1]) +
+      '" text-anchor="middle">' +
+      '<tspan x="' +
+      round(inside[0]) +
+      '" dy="-0.35em">Bici</tspan>' +
+      '<tspan class="pie-in-pct" x="' +
+      round(inside[0]) +
+      '" dy="1.25em">' +
+      labelBici +
+      "</tspan></text>" +
+      '<polyline points="' +
+      round(rim[0]) +
+      "," +
+      round(rim[1]) +
+      " " +
+      round(elbow[0]) +
+      "," +
+      round(elbow[1]) +
+      " " +
+      round(textX - 4) +
+      "," +
+      round(elbow[1]) +
+      '" fill="none" stroke="#8a5200" stroke-width="1.5"/>' +
+      '<circle cx="' +
+      round(rim[0]) +
+      '" cy="' +
+      round(rim[1]) +
+      '" r="3.5" fill="#e38a00" stroke="#fff" stroke-width="1"/>' +
+      '<text class="pie-out" x="' +
+      round(textX) +
+      '" y="' +
+      round(elbow[1]) +
+      '">' +
+      '<tspan x="' +
+      round(textX) +
+      '" dy="-0.15em">Fuerza</tspan>' +
+      '<tspan class="pie-out-pct" x="' +
+      round(textX) +
+      '" dy="1.2em">' +
+      labelFuerza +
+      "</tspan></text>" +
+      "</svg>";
+
+    svgHost.innerHTML = svg;
+
+    if (legend) {
+      legend.innerHTML =
+        '<li><span class="kcal-swatch kcal-swatch--bici" aria-hidden="true"></span><span><strong>Bici</strong> ' +
+        fmtNum(bici, 0) +
+        " kcal · " +
+        labelBici +
+        "</span></li>" +
+        '<li><span class="kcal-swatch kcal-swatch--fuerza" aria-hidden="true"></span><span><strong>Fuerza</strong> ' +
+        fmtNum(fuerzaK, 0) +
+        " kcal · " +
+        labelFuerza +
+        "</span></li>";
+    }
+  }
+
+  function fmtPct(pct) {
+    return fmtNum(pct, 1) + " %";
   }
 })();

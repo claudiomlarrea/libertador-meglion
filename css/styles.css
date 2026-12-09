@@ -1330,6 +1330,84 @@ a.numeros-card:hover {
   }
 }
 
+.kcal-pie {
+  display: grid;
+  gap: 0.35rem 1.5rem;
+  align-items: center;
+  margin: 0 0 0.25rem;
+  max-width: 40rem;
+}
+
+@media (min-width: 640px) {
+  .kcal-pie {
+    grid-template-columns: minmax(0, 18rem) minmax(0, 1fr);
+  }
+}
+
+.kcal-pie-svg svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 20rem;
+  margin: 0 auto;
+}
+
+.pie-in {
+  fill: #fff;
+  font-size: 15px;
+  font-weight: 700;
+  font-family: var(--font-sans);
+}
+
+.pie-in-pct {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.pie-out {
+  fill: #4e1112;
+  font-size: 13px;
+  font-weight: 700;
+  font-family: var(--font-sans);
+}
+
+.pie-out-pct {
+  fill: #8a5200;
+  font-size: 16px;
+}
+
+.kcal-pie-legend {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.7rem;
+}
+
+.kcal-pie-legend li {
+  display: grid;
+  grid-template-columns: 0.95rem minmax(0, 1fr);
+  gap: 0.55rem;
+  align-items: start;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.kcal-swatch {
+  width: 0.95rem;
+  height: 0.95rem;
+  margin-top: 0.28rem;
+  border-radius: 3px;
+}
+
+.kcal-swatch--bici {
+  background: var(--color-banner-green);
+}
+
+.kcal-swatch--fuerza {
+  background: var(--color-accent);
+}
+
 @media (prefers-reduced-motion: reduce) {
   * {
     transition: none !important;
